@@ -1,7 +1,5 @@
 # Welcome to the Almanakka wiki!
 
-## 開発のための諸々のメモ
-
 ## Specification　
 ### Purpose
 The ALKCore provides the following functionality:
@@ -53,8 +51,8 @@ The ALKCore provides with an easy-to-use interface for the manipulation of date 
 
 
 
-## 閏年の計算方法
-参考：https://ja.wikipedia.org/wiki/閏年#コンピュータシステムと閏年
+## Leap year
+Reference: https://en.wikipedia.org/wiki/Leap_year
 
 ```swift
 if year % 4 == 0 && year % 100 != 0 || year % 400 == 0 {
@@ -73,7 +71,7 @@ final class DateFormatterCache {
     private let cachedDateFormatterQueue = DispatchQueue(label: "Almanakka.DateFormatterWithCached.String")
     private var cachedDateFormattersOfString = [DateFormat : DateFormatter]()
 
-    //Date Formatter helper　新しいDateFormatterを作り代わりに作ったDateFormatter再使用される。
+    //Date Formatter helper　新しいDateFormatterを作り代わりに作ったDateFormatter再使用される。https://github.com/MobileAct/Almanakka-iOS/wiki/_new
     private(set) lazy var dateFormatter: DateFormatter = {
         let formatter = DateFormatter()
 
